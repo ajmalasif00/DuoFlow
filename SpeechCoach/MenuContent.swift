@@ -21,9 +21,11 @@ struct MenuContent: View {
 
         Divider()
 
-        // History and Export arrive in Steps 4 and 6.
-        Button("Open History") {}
-            .disabled(true)
+        Button("Open History") {
+            openWindow(id: WindowID.history)
+            NSApp.activate()
+        }
+        // Export arrives in Step 6.
         Button("Export Today") {}
             .disabled(true)
         Button("Open Data Folder") {

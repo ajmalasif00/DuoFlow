@@ -52,6 +52,10 @@ final class AppState {
 
     let transcriber = Transcriber()
 
+    /// Recent dictations for the History window, newest first.
+    private(set) var history: [Dictation] = []
+    @ObservationIgnored private let database = Database()
+
     @ObservationIgnored private let hotkey = HotkeyMonitor()
     @ObservationIgnored private let pill = LivePill()
     @ObservationIgnored private var startTask: Task<Void, Never>?
@@ -107,6 +111,7 @@ final class AppState {
         let held = Date.now.timeIntervalSince(pressedAt ?? .now)
         let durationMs = Int((held * 1000).rounded())
         let source = sourceApp
+        let startedAt = pressedAt ?? .now
         phase = .transcribing
 
         Task {
@@ -119,9 +124,45 @@ final class AppState {
             } else {
                 lastTranscript = transcript.rawText
                 printTranscript(transcript, source: source, durationMs: durationMs)
+                save(transcript, source: source, startedAt: startedAt, durationMs: durationMs)
             }
             phase = .idle
         }
+    }
+
+    // MARK: Saving
+
+    /// Saves the raw transcript. Runs before pasting (Step 5),
+    /// so a failed paste never loses the text.
+    private func save(_ transcript: Transcript, source: SourceApp?, startedAt: Date, durationMs: Int) {
+        guard !transcript.rawText.isEmpty else {
+            print("[SpeechCoach] Nothing was heard. Not saved.")
+            return
+        }
+        guard !pauseSaving else {
+            print("[SpeechCoach] Saving is paused. Not saved.")
+            return
+        }
+
+        let dictation = Dictation(
+            id: UUID(),
+            createdAt: startedAt,
+            durationMs: durationMs,
+            sourceAppName: source?.name ?? "Unknown",
+            sourceAppBundleID: source?.bundleID ?? "unknown",
+            locale: transcript.locale,
+            rawText: transcript.rawText,
+            words: transcript.words,
+            pastedText: nil // Filled in once pasting exists (Step 5).
+        )
+        if database.insert(dictation) {
+            print("[SpeechCoach] Saved dictation \(dictation.id).")
+            reloadHistory()
+        }
+    }
+
+    func reloadHistory() {
+        history = database.recent()
     }
 
     private func printTranscript(_ transcript: Transcript, source: SourceApp?, durationMs: Int) {

@@ -32,6 +32,12 @@ struct SpeechCoachApp: App {
         .windowResizability(.contentSize)
         .defaultLaunchBehavior(permissions.allGranted ? .suppressed : .presented)
 
+        Window("History", id: WindowID.history) {
+            HistoryView()
+                .environment(appState)
+        }
+        .defaultSize(width: 900, height: 560)
+
         Settings {
             SettingsView()
                 .environment(appState)
@@ -41,4 +47,5 @@ struct SpeechCoachApp: App {
 
 enum WindowID {
     static let setup = "setup"
+    static let history = "history"
 }
