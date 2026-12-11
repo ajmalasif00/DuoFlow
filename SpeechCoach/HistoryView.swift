@@ -66,6 +66,14 @@ private struct HistoryRow: View {
 private struct DictationDetail: View {
     let dictation: Dictation
 
+    private var pastedStatus: String {
+        switch dictation.pastedText {
+        case nil: "Not pasted"
+        case dictation.rawText: "Pasted exactly as transcribed"
+        case let pasted?: "Pasted: \(pasted)"
+        }
+    }
+
     private var lowConfidenceCount: Int {
         dictation.words.filter { ($0.confidence ?? 1) < WordChip.lowConfidence }.count
     }
@@ -85,6 +93,9 @@ private struct DictationDetail: View {
                         .font(.title3)
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
+                    Label(pastedStatus, systemImage: dictation.pastedText == nil ? "xmark.circle" : "checkmark.circle")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
 
                 // Each word with its confidence

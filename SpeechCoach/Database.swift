@@ -20,7 +20,7 @@ struct Dictation: Identifiable {
     /// Exactly what the transcriber returned. Never edited.
     let rawText: String
     let words: [TranscribedWord]
-    /// What was actually pasted. Empty until pasting exists (Step 5).
+    /// What was actually pasted. Empty if the paste couldn't be sent.
     let pastedText: String?
 }
 
@@ -104,6 +104,21 @@ final class Database {
             return false
         }
         return true
+    }
+
+    /// Records what was pasted, after the paste has been sent.
+    func setPastedText(_ text: String, for id: UUID) {
+        var statement: OpaquePointer?
+        guard sqlite3_prepare_v2(db, "UPDATE dictations SET pasted_text = ? WHERE id = ?;", -1, &statement, nil) == SQLITE_OK else {
+            print("[Database] ERROR: could not prepare update: \(lastError)")
+            return
+        }
+        defer { sqlite3_finalize(statement) }
+        bind(statement, 1, text)
+        bind(statement, 2, id.uuidString)
+        if sqlite3_step(statement) != SQLITE_DONE {
+            print("[Database] ERROR: could not record pasted text: \(lastError)")
+        }
     }
 
     // MARK: Read

@@ -119,29 +119,56 @@ final class AppState {
             await startTask?.value
             let transcript = await transcriber.stop()
 
-            if held < minimumHold {
+            guard held >= minimumHold else {
                 print("[SpeechCoach] Held for only \(durationMs) ms: treated as an accidental tap, ignored.")
-            } else {
-                lastTranscript = transcript.rawText
-                printTranscript(transcript, source: source, durationMs: durationMs)
-                save(transcript, source: source, startedAt: startedAt, durationMs: durationMs)
+                phase = .idle
+                return
             }
+
+            lastTranscript = transcript.rawText
+            printTranscript(transcript, source: source, durationMs: durationMs)
+
+            // 1. Save first, so a failed paste never loses the text.
+            let savedID = save(transcript, source: source, startedAt: startedAt, durationMs: durationMs)
+
+            // 2. Hide the pill, then paste.
             phase = .idle
+            paste(transcript.rawText, source: source, savedID: savedID)
+        }
+    }
+
+    // MARK: Pasting
+
+    private func paste(_ text: String, source: SourceApp?, savedID: UUID?) {
+        guard !text.isEmpty else { return }
+
+        let front = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+        if let source, front != source.bundleID {
+            print("[Paster] Note: you started in \(source.name), but \(front ?? "another app") is in front now. Pasting there.")
+        }
+
+        // Phase 1: the pasted text is exactly the raw text.
+        guard Paster.paste(text) else { return }
+        print("[Paster] Pasted.")
+
+        if let savedID {
+            database.setPastedText(text, for: savedID)
+            reloadHistory()
         }
     }
 
     // MARK: Saving
 
-    /// Saves the raw transcript. Runs before pasting (Step 5),
-    /// so a failed paste never loses the text.
-    private func save(_ transcript: Transcript, source: SourceApp?, startedAt: Date, durationMs: Int) {
+    /// Saves the raw transcript and returns its id, or nil if it wasn't saved.
+    @discardableResult
+    private func save(_ transcript: Transcript, source: SourceApp?, startedAt: Date, durationMs: Int) -> UUID? {
         guard !transcript.rawText.isEmpty else {
             print("[SpeechCoach] Nothing was heard. Not saved.")
-            return
+            return nil
         }
         guard !pauseSaving else {
             print("[SpeechCoach] Saving is paused. Not saved.")
-            return
+            return nil
         }
 
         let dictation = Dictation(
@@ -153,12 +180,12 @@ final class AppState {
             locale: transcript.locale,
             rawText: transcript.rawText,
             words: transcript.words,
-            pastedText: nil // Filled in once pasting exists (Step 5).
+            pastedText: nil // Filled in after the paste is sent.
         )
-        if database.insert(dictation) {
-            print("[SpeechCoach] Saved dictation \(dictation.id).")
-            reloadHistory()
-        }
+        guard database.insert(dictation) else { return nil }
+        print("[SpeechCoach] Saved dictation \(dictation.id).")
+        reloadHistory()
+        return dictation.id
     }
 
     func reloadHistory() {
