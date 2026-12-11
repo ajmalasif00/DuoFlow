@@ -69,9 +69,9 @@ final class AppState {
     /// Holds shorter than this are treated as accidental taps and ignored.
     private let minimumHold: TimeInterval = 0.3
 
-    /// The language chosen in Settings (en-IN by default).
+    /// The language chosen in Settings.
     var localeID: String {
-        UserDefaults.standard.string(forKey: SettingsKey.localeID) ?? "en-IN"
+        UserDefaults.standard.string(forKey: SettingsKey.localeID) ?? SettingsKey.defaultLocaleID
     }
 
     init() {
@@ -244,6 +244,8 @@ final class AppState {
 
 enum SettingsKey {
     static let localeID = "localeID"
+    /// en-US made fewer errors than en-IN in the verbatim tests (2 vs 3 out of 53 words).
+    static let defaultLocaleID = "en-US"
     static let talkKey = "talkKey"
 }
 

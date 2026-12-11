@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @AppStorage(SettingsKey.localeID) private var localeID = "en-IN"
+    @AppStorage(SettingsKey.localeID) private var localeID = SettingsKey.defaultLocaleID
     @AppStorage(SettingsKey.talkKey) private var talkKey = TalkKey.rightOption.rawValue
     @Environment(AppState.self) private var appState
 
@@ -23,8 +23,8 @@ struct SettingsView: View {
                 .onChange(of: talkKey) { appState.applyTalkKeySetting() }
 
                 Picker("Language", selection: $localeID) {
-                    Text("English (India) — en-IN").tag("en-IN")
                     Text("English (US) — en-US").tag("en-US")
+                    Text("English (India) — en-IN").tag("en-IN")
                 }
             } footer: {
                 Text("Language changes take effect on your next dictation.")
