@@ -59,11 +59,14 @@ final class Transcriber {
     private var feeder: AudioFeeder?
     private var resultsTask: Task<Void, Never>?
     private var localeID = ""
+    /// Off in excluded apps, so their text never reaches the console.
+    private var logText = true
 
     // MARK: Start and stop
 
     /// Prepares the model and starts listening to the microphone.
-    func start(localeID requestedID: String) async throws {
+    func start(localeID requestedID: String, logText: Bool = true) async throws {
+        self.logText = logText
         finalized = AttributedString()
         volatile = AttributedString()
         liveText = ""
@@ -124,7 +127,7 @@ final class Transcriber {
         }
         await resultsTask?.value
 
-        if !volatile.characters.isEmpty {
+        if logText && !volatile.characters.isEmpty {
             print("[Transcriber] Warning: live text was never finalized: \"\(String(volatile.characters))\"")
         }
 
@@ -146,10 +149,10 @@ final class Transcriber {
         if result.isFinal {
             finalized.append(result.text)
             volatile = AttributedString()
-            print("[Transcriber] Final: \"\(String(result.text.characters))\"")
+            if logText { print("[Transcriber] Final: \"\(String(result.text.characters))\"") }
         } else {
             volatile = result.text
-            print("[Transcriber] Live:  \"\(String(result.text.characters))\"")
+            if logText { print("[Transcriber] Live:  \"\(String(result.text.characters))\"") }
         }
         liveText = String(finalized.characters) + String(volatile.characters)
     }

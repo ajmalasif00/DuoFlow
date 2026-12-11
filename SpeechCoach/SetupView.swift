@@ -57,7 +57,6 @@ struct SetupView: View {
         }
         .padding(24)
         .frame(width: 460)
-        .onAppear { NSApp.activate() }
         // Accessibility changes in System Settings send no notification,
         // so check every second while this window is open.
         .task {

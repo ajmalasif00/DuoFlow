@@ -28,6 +28,7 @@ struct SpeechCoachApp: App {
         Window("Set Up SpeechCoach", id: WindowID.setup) {
             SetupView()
                 .environment(permissions)
+                .bringsWindowToFront()
         }
         .windowResizability(.contentSize)
         .defaultLaunchBehavior(permissions.allGranted ? .suppressed : .presented)
@@ -35,17 +36,23 @@ struct SpeechCoachApp: App {
         Window("History", id: WindowID.history) {
             HistoryView()
                 .environment(appState)
+                .bringsWindowToFront()
         }
         .defaultSize(width: 900, height: 560)
 
-        Settings {
+        // A regular window rather than SwiftUI's Settings scene: the Settings
+        // scene doesn't open reliably from a menu bar menu in an app with no Dock icon.
+        Window("Settings", id: WindowID.settings) {
             SettingsView()
                 .environment(appState)
+                .bringsWindowToFront()
         }
+        .windowResizability(.contentSize)
     }
 }
 
 enum WindowID {
     static let setup = "setup"
     static let history = "history"
+    static let settings = "settings"
 }

@@ -52,6 +52,9 @@ final class AppState {
 
     let transcriber = Transcriber()
 
+    /// Apps where dictation pastes but is never saved or logged.
+    let excludedApps = ExcludedApps()
+
     /// Recent dictations for the History window, newest first.
     private(set) var history: [Dictation] = []
     @ObservationIgnored private let database = Database()
@@ -61,6 +64,7 @@ final class AppState {
     @ObservationIgnored private var startTask: Task<Void, Never>?
     @ObservationIgnored private var pressedAt: Date?
     @ObservationIgnored private var sourceApp: SourceApp?
+    @ObservationIgnored private var sourceIsExcluded = false
 
     /// Holds shorter than this are treated as accidental taps and ignored.
     private let minimumHold: TimeInterval = 0.3
@@ -94,11 +98,14 @@ final class AppState {
             bundleID: front?.bundleIdentifier ?? "unknown"
         )
         pressedAt = .now
+        // In an excluded app, the text is pasted but never saved or printed.
+        let excluded = excludedApps.contains(bundleID: sourceApp?.bundleID ?? "")
+        sourceIsExcluded = excluded
 
         phase = .listening
         startTask = Task {
             do {
-                try await transcriber.start(localeID: localeID)
+                try await transcriber.start(localeID: localeID, logText: !excluded)
             } catch {
                 print("[SpeechCoach] Could not start listening: \(error.localizedDescription)")
                 phase = .idle
@@ -112,6 +119,7 @@ final class AppState {
         let durationMs = Int((held * 1000).rounded())
         let source = sourceApp
         let startedAt = pressedAt ?? .now
+        let excluded = sourceIsExcluded
         phase = .transcribing
 
         Task {
@@ -125,11 +133,17 @@ final class AppState {
                 return
             }
 
-            lastTranscript = transcript.rawText
-            printTranscript(transcript, source: source, durationMs: durationMs)
+            let savedID: UUID?
+            if excluded {
+                print("[SpeechCoach] \(source?.name ?? "This app") is excluded: pasting only. Nothing saved or logged.")
+                savedID = nil
+            } else {
+                lastTranscript = transcript.rawText
+                printTranscript(transcript, source: source, durationMs: durationMs)
 
-            // 1. Save first, so a failed paste never loses the text.
-            let savedID = save(transcript, source: source, startedAt: startedAt, durationMs: durationMs)
+                // 1. Save first, so a failed paste never loses the text.
+                savedID = save(transcript, source: source, startedAt: startedAt, durationMs: durationMs)
+            }
 
             // 2. Hide the pill, then paste.
             phase = .idle
@@ -186,6 +200,23 @@ final class AppState {
         print("[SpeechCoach] Saved dictation \(dictation.id).")
         reloadHistory()
         return dictation.id
+    }
+
+    // MARK: Export
+
+    /// Writes ~/SpeechCoach/inbox/YYYY-MM-DD.json and shows it in Finder.
+    func exportToday() {
+        do {
+            let (url, count) = try Exporter.exportToday(from: database)
+            print("[Export] Wrote \(count) dictation(s) to \(url.path)")
+            NSWorkspace.shared.activateFileViewerSelecting([url])
+        } catch {
+            print("[Export] ERROR: \(error)")
+            let alert = NSAlert(error: error)
+            alert.messageText = "Export Today failed"
+            NSApp.activate()
+            alert.runModal()
+        }
     }
 
     func reloadHistory() {

@@ -2,7 +2,7 @@
 //  SettingsView.swift
 //  SpeechCoach
 //
-//  Language for now. Talk key and excluded apps arrive in later steps.
+//  Talk key, language and excluded apps.
 //
 
 import SwiftUI
@@ -14,24 +14,78 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            Picker("Talk key", selection: $talkKey) {
-                ForEach(TalkKey.allCases, id: \.rawValue) { key in
-                    Text(key.label).tag(key.rawValue)
+            Section {
+                Picker("Talk key", selection: $talkKey) {
+                    ForEach(TalkKey.allCases, id: \.rawValue) { key in
+                        Text(key.label).tag(key.rawValue)
+                    }
                 }
-            }
-            .onChange(of: talkKey) { appState.applyTalkKeySetting() }
+                .onChange(of: talkKey) { appState.applyTalkKeySetting() }
 
-
-            Picker("Language", selection: $localeID) {
-                Text("English (India) — en-IN").tag("en-IN")
-                Text("English (US) — en-US").tag("en-US")
+                Picker("Language", selection: $localeID) {
+                    Text("English (India) — en-IN").tag("en-IN")
+                    Text("English (US) — en-US").tag("en-US")
+                }
+            } footer: {
+                Text("Language changes take effect on your next dictation.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
-            Text("If en-IN isn't supported on this Mac, SpeechCoach uses en-US and says so in the console. Takes effect on your next dictation.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+
+            Section {
+                ForEach(appState.excludedApps.apps) { app in
+                    ExcludedAppRow(app: app) {
+                        appState.excludedApps.remove(app)
+                    }
+                }
+                Button("Add App…") {
+                    appState.excludedApps.addWithPicker()
+                }
+            } header: {
+                Text("Excluded apps")
+            } footer: {
+                Text("In these apps, dictation still pastes, but nothing is saved to History or printed to the console.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
-        .padding(24)
-        .frame(width: 420)
+        .formStyle(.grouped)
+        .frame(width: 460)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+private struct ExcludedAppRow: View {
+    let app: ExcludedApp
+    let remove: () -> Void
+
+    private var appURL: URL? {
+        NSWorkspace.shared.urlForApplication(withBundleIdentifier: app.bundleID)
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if let appURL {
+                Image(nsImage: NSWorkspace.shared.icon(forFile: appURL.path))
+                    .resizable()
+                    .frame(width: 20, height: 20)
+            } else {
+                Image(systemName: "app.dashed")
+                    .frame(width: 20, height: 20)
+                    .foregroundStyle(.secondary)
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                Text(app.name)
+                Text(appURL == nil ? "\(app.bundleID) · not installed" : app.bundleID)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button(role: .destructive, action: remove) {
+                Image(systemName: "minus.circle")
+            }
+            .buttonStyle(.borderless)
+            .help("Remove from excluded apps")
+        }
     }
 }

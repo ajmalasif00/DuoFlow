@@ -22,12 +22,11 @@ struct MenuContent: View {
         Divider()
 
         Button("Open History") {
-            openWindow(id: WindowID.history)
-            NSApp.activate()
+            show(WindowID.history)
         }
-        // Export arrives in Step 6.
-        Button("Export Today") {}
-            .disabled(true)
+        Button("Export Today") {
+            appState.exportToday()
+        }
         Button("Open Data Folder") {
             DataFolder.open()
         }
@@ -37,12 +36,11 @@ struct MenuContent: View {
         Toggle("Pause Saving", isOn: $appState.pauseSaving)
 
         Button(permissions.allGranted ? "Permissions…" : "Finish Setup…") {
-            openWindow(id: WindowID.setup)
-            NSApp.activate()
+            show(WindowID.setup)
         }
 
-        SettingsLink {
-            Text("Settings…")
+        Button("Settings…") {
+            show(WindowID.settings)
         }
         .keyboardShortcut(",")
 
@@ -66,6 +64,20 @@ struct MenuContent: View {
             NSApp.terminate(nil)
         }
         .keyboardShortcut("q")
+    }
+
+    /// Opens a window (or finds it if it's already open) and brings it to the front.
+    private func show(_ id: String) {
+        print("[Window] Opening \(id)")
+        NSApp.activate()
+        openWindow(id: id)
+        // If the window was already open behind other apps, lift it up too.
+        DispatchQueue.main.async {
+            for window in NSApp.windows where window.identifier?.rawValue.hasPrefix(id) == true {
+                window.makeKeyAndOrderFront(nil)
+                window.orderFrontRegardless()
+            }
+        }
     }
 
     /// The first ~60 characters of the last transcript.

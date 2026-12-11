@@ -123,19 +123,34 @@ final class Database {
 
     // MARK: Read
 
+    private static let columns = "id, created_at, duration_ms, source_app_name, source_app_bundle_id, locale, raw_text, words_json, pasted_text"
+
     /// The most recent dictations, newest first.
     func recent(limit: Int = 200) -> [Dictation] {
-        let sql = """
-            SELECT id, created_at, duration_ms, source_app_name, source_app_bundle_id, locale, raw_text, words_json, pasted_text
-            FROM dictations ORDER BY created_at DESC LIMIT ?;
-            """
+        let sql = "SELECT \(Self.columns) FROM dictations ORDER BY created_at DESC LIMIT ?;"
+        return read(sql) { statement in
+            sqlite3_bind_int64(statement, 1, Int64(limit))
+        }
+    }
+
+    /// Dictations made in a time range, oldest first.
+    /// (Dates are stored as UTC text that sorts correctly as text.)
+    func dictations(from start: Date, to end: Date) -> [Dictation] {
+        let sql = "SELECT \(Self.columns) FROM dictations WHERE created_at >= ? AND created_at < ? ORDER BY created_at ASC;"
+        return read(sql) { statement in
+            bind(statement, 1, start.formatted(Self.dateFormat))
+            bind(statement, 2, end.formatted(Self.dateFormat))
+        }
+    }
+
+    private func read(_ sql: String, binding: (OpaquePointer?) -> Void) -> [Dictation] {
         var statement: OpaquePointer?
         guard sqlite3_prepare_v2(db, sql, -1, &statement, nil) == SQLITE_OK else {
-            print("[Database] ERROR: could not read history: \(lastError)")
+            print("[Database] ERROR: could not read dictations: \(lastError)")
             return []
         }
         defer { sqlite3_finalize(statement) }
-        sqlite3_bind_int64(statement, 1, Int64(limit))
+        binding(statement)
 
         var rows: [Dictation] = []
         while sqlite3_step(statement) == SQLITE_ROW {

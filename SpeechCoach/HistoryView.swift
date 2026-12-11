@@ -37,7 +37,6 @@ struct HistoryView: View {
         .frame(minWidth: 760, minHeight: 460)
         .onAppear {
             appState.reloadHistory()
-            NSApp.activate()
         }
     }
 }
