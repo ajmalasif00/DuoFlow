@@ -27,6 +27,16 @@ struct TranscribedWord: Codable, Sendable {
     }
 }
 
+extension TranscribedWord {
+    /// Words below this confidence are highlighted in History and flagged in the console.
+    /// 0.75 catches the misheard words seen in testing ("climb", "backed").
+    static let lowConfidenceThreshold = 0.75
+
+    var isLowConfidence: Bool {
+        (confidence ?? 1) < Self.lowConfidenceThreshold
+    }
+}
+
 /// The finished result of one dictation.
 struct Transcript {
     let locale: String

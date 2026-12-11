@@ -74,7 +74,7 @@ private struct DictationDetail: View {
     }
 
     private var lowConfidenceCount: Int {
-        dictation.words.filter { ($0.confidence ?? 1) < WordChip.lowConfidence }.count
+        dictation.words.filter(\.isLowConfidence).count
     }
 
     var body: some View {
@@ -102,9 +102,10 @@ private struct DictationDetail: View {
                     HStack {
                         Text("Words").font(.headline)
                         Spacer()
+                        let threshold = TranscribedWord.lowConfidenceThreshold.formatted()
                         Text(lowConfidenceCount == 0
-                             ? "No words under 0.5 confidence"
-                             : "\(lowConfidenceCount) highlighted: confidence under 0.5")
+                             ? "No words under \(threshold) confidence"
+                             : "\(lowConfidenceCount) highlighted: confidence under \(threshold)")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -122,10 +123,9 @@ private struct DictationDetail: View {
 }
 
 private struct WordChip: View {
-    static let lowConfidence = 0.5
     let word: TranscribedWord
 
-    private var isLow: Bool { (word.confidence ?? 1) < Self.lowConfidence }
+    private var isLow: Bool { word.isLowConfidence }
 
     var body: some View {
         VStack(spacing: 2) {

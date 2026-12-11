@@ -160,7 +160,6 @@ final class AppState {
         if let source, front != source.bundleID {
             print("[Paster] Note: you started in \(source.name), but \(front ?? "another app") is in front now. Pasting there.")
         }
-
         // Phase 1: the pasted text is exactly the raw text.
         guard Paster.paste(text) else { return }
         print("[Paster] Pasted.")
@@ -236,7 +235,7 @@ final class AppState {
             let start = word.startMs.map(String.init) ?? "?"
             let end = word.endMs.map(String.init) ?? "?"
             let confidence = word.confidence.map { String(format: "%.2f", $0) } ?? "?"
-            let flag = (word.confidence ?? 1) < 0.5 ? "  <-- low confidence" : ""
+            let flag = word.isLowConfidence ? "  <-- low confidence" : ""
             print("  \(word.word)\t\(start)–\(end) ms\tconfidence \(confidence)\(flag)")
         }
         print("=====================================\n")
