@@ -2,16 +2,42 @@
 //  SpeechCoachApp.swift
 //  SpeechCoach
 //
-//  Created by Ajmal Asif on 11/12/26.
+//  The app's entry point. SpeechCoach lives only in the menu bar
+//  (no Dock icon: see LSUIElement in the project settings).
 //
 
 import SwiftUI
 
 @main
 struct SpeechCoachApp: App {
+    @State private var appState = AppState()
+    @State private var permissions = Permissions()
+
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        // The menu bar icon and its menu.
+        MenuBarExtra {
+            MenuContent()
+                .environment(appState)
+                .environment(permissions)
+        } label: {
+            Image(systemName: appState.phase.symbolName)
+        }
+
+        // First-launch setup window. It opens by itself at launch
+        // only if a permission is still missing.
+        Window("Set Up SpeechCoach", id: WindowID.setup) {
+            SetupView()
+                .environment(permissions)
+        }
+        .windowResizability(.contentSize)
+        .defaultLaunchBehavior(permissions.allGranted ? .suppressed : .presented)
+
+        Settings {
+            SettingsView()
         }
     }
+}
+
+enum WindowID {
+    static let setup = "setup"
 }
