@@ -46,12 +46,15 @@ struct MenuContent: View {
 
         #if DEBUG
         Divider()
-        // Lets you check the three menu bar icons before
-        // the hotkey exists. Removed from release builds.
-        Button("Debug: Next Icon State") {
-            let all = Phase.allCases
-            let next = (all.firstIndex(of: appState.phase)! + 1) % all.count
-            appState.phase = all[next]
+        // A stand-in for the hotkey until Step 3.
+        // Results print to Xcode's console. Removed from release builds.
+        switch appState.phase {
+        case .idle:
+            Button("Debug: Start Test Recording") { appState.startListening() }
+        case .listening:
+            Button("Debug: Stop Test Recording") { appState.stopListening() }
+        case .transcribing:
+            Button("Debug: Transcribing…") {}.disabled(true)
         }
         #endif
 
