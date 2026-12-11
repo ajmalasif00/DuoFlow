@@ -34,6 +34,7 @@ struct SpeechCoachApp: App {
 
         Settings {
             SettingsView()
+                .environment(appState)
         }
     }
 }

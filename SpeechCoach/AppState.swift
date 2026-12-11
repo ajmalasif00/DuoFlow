@@ -30,11 +30,19 @@ enum Phase: CaseIterable {
     }
 }
 
+/// The app that was in front when the talk key went down.
+struct SourceApp {
+    let name: String
+    let bundleID: String
+}
+
 @Observable
 final class AppState {
-    var phase: Phase = .idle
+    var phase: Phase = .idle {
+        didSet { phase == .idle ? pill.hide() : pill.show(appState: self) }
+    }
 
-    /// The most recent transcript. Filled in from Step 2 onwards.
+    /// The most recent transcript.
     var lastTranscript: String?
 
     /// When on, dictations are still pasted but not saved.
@@ -43,19 +51,46 @@ final class AppState {
     }
 
     let transcriber = Transcriber()
-    private var startTask: Task<Void, Never>?
+
+    @ObservationIgnored private let hotkey = HotkeyMonitor()
+    @ObservationIgnored private let pill = LivePill()
+    @ObservationIgnored private var startTask: Task<Void, Never>?
+    @ObservationIgnored private var pressedAt: Date?
+    @ObservationIgnored private var sourceApp: SourceApp?
+
+    /// Holds shorter than this are treated as accidental taps and ignored.
+    private let minimumHold: TimeInterval = 0.3
 
     /// The language chosen in Settings (en-IN by default).
     var localeID: String {
         UserDefaults.standard.string(forKey: SettingsKey.localeID) ?? "en-IN"
     }
 
-    // MARK: Listening
-    // In Step 2 these are triggered from a Debug menu item.
-    // In Step 3 the Right Option key will call them.
+    init() {
+        hotkey.onPress = { [weak self] in self?.talkKeyPressed() }
+        hotkey.onRelease = { [weak self] in self?.talkKeyReleased() }
+        applyTalkKeySetting()
+    }
 
-    func startListening() {
+    /// Re-reads the talk key from Settings.
+    func applyTalkKeySetting() {
+        let raw = UserDefaults.standard.string(forKey: SettingsKey.talkKey) ?? ""
+        hotkey.use(TalkKey(rawValue: raw) ?? .rightOption)
+    }
+
+    // MARK: Push to talk
+
+    func talkKeyPressed() {
         guard phase == .idle else { return }
+
+        // Remember which app you were in before anything else happens.
+        let front = NSWorkspace.shared.frontmostApplication
+        sourceApp = SourceApp(
+            name: front?.localizedName ?? "Unknown",
+            bundleID: front?.bundleIdentifier ?? "unknown"
+        )
+        pressedAt = .now
+
         phase = .listening
         startTask = Task {
             do {
@@ -67,24 +102,34 @@ final class AppState {
         }
     }
 
-    func stopListening() {
+    func talkKeyReleased() {
         guard phase == .listening else { return }
+        let held = Date.now.timeIntervalSince(pressedAt ?? .now)
+        let durationMs = Int((held * 1000).rounded())
+        let source = sourceApp
         phase = .transcribing
+
         Task {
             // If the model was still loading, wait for that first.
             await startTask?.value
             let transcript = await transcriber.stop()
 
-            lastTranscript = transcript.rawText
-            printTranscript(transcript)
+            if held < minimumHold {
+                print("[SpeechCoach] Held for only \(durationMs) ms: treated as an accidental tap, ignored.")
+            } else {
+                lastTranscript = transcript.rawText
+                printTranscript(transcript, source: source, durationMs: durationMs)
+            }
             phase = .idle
         }
     }
 
-    private func printTranscript(_ transcript: Transcript) {
+    private func printTranscript(_ transcript: Transcript, source: SourceApp?, durationMs: Int) {
         print("""
 
         ===== DICTATION (\(transcript.locale)) =====
+        SOURCE APP: \(source?.name ?? "?") (\(source?.bundleID ?? "?"))
+        HELD: \(durationMs) ms
         RAW: \(transcript.rawText)
         WORDS:
         """)
@@ -101,6 +146,7 @@ final class AppState {
 
 enum SettingsKey {
     static let localeID = "localeID"
+    static let talkKey = "talkKey"
 }
 
 /// Where SpeechCoach keeps its files: ~/SpeechCoach

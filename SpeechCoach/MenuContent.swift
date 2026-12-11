@@ -46,13 +46,13 @@ struct MenuContent: View {
 
         #if DEBUG
         Divider()
-        // A stand-in for the hotkey until Step 3.
+        // A backup for the talk key, handy if the hotkey misbehaves.
         // Results print to Xcode's console. Removed from release builds.
         switch appState.phase {
         case .idle:
-            Button("Debug: Start Test Recording") { appState.startListening() }
+            Button("Debug: Start Test Recording") { appState.talkKeyPressed() }
         case .listening:
-            Button("Debug: Stop Test Recording") { appState.stopListening() }
+            Button("Debug: Stop Test Recording") { appState.talkKeyReleased() }
         case .transcribing:
             Button("Debug: Transcribing…") {}.disabled(true)
         }
