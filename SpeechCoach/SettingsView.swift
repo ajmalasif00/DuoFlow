@@ -32,6 +32,8 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
+            PolishSettingsSection()
+
             Section {
                 ForEach(appState.excludedApps.apps) { app in
                     ExcludedAppRow(app: app) {

@@ -63,7 +63,7 @@ private struct PillView: View {
             Text(displayText)
                 .lineLimit(1)
                 .truncationMode(.head)
-                .foregroundStyle(appState.transcriber.liveText.isEmpty ? .secondary : .primary)
+                .foregroundStyle(appState.transcriber.liveText.isEmpty || appState.phase == .polishing ? .secondary : .primary)
         }
         .font(.system(size: 13, weight: .medium))
         .padding(.horizontal, 14)
@@ -74,6 +74,7 @@ private struct PillView: View {
     }
 
     private var displayText: String {
+        if appState.phase == .polishing { return "Polishing…" }
         let live = appState.transcriber.liveText
         if !live.isEmpty { return live }
         return appState.phase == .transcribing ? "Transcribing…" : "Listening…"

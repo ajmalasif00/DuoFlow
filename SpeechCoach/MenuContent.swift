@@ -55,6 +55,8 @@ struct MenuContent: View {
             Button("Debug: Stop Test Recording") { appState.talkKeyReleased() }
         case .transcribing:
             Button("Debug: Transcribing…") {}.disabled(true)
+        case .polishing:
+            Button("Debug: Polishing…") {}.disabled(true)
         }
         #endif
 

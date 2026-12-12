@@ -69,7 +69,7 @@ private struct DictationDetail: View {
         switch dictation.pastedText {
         case nil: "Not pasted"
         case dictation.rawText: "Pasted exactly as transcribed"
-        case let pasted?: "Pasted: \(pasted)"
+        case _?: "Pasted a polished version (compare below)"
         }
     }
 
@@ -96,6 +96,9 @@ private struct DictationDetail: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+
+                // What you said vs what was pasted, changes highlighted
+                RawPolishedView(raw: dictation.rawText, pasted: dictation.pastedText)
 
                 // Each word with its confidence
                 VStack(alignment: .leading, spacing: 8) {

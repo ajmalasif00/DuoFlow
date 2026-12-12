@@ -12,12 +12,14 @@ enum Phase: CaseIterable {
     case idle
     case listening
     case transcribing
+    case polishing
 
     var symbolName: String {
         switch self {
         case .idle: "mic"
         case .listening: "mic.fill"
         case .transcribing: "waveform"
+        case .polishing: "sparkles"
         }
     }
 
@@ -26,6 +28,7 @@ enum Phase: CaseIterable {
         case .idle: "Idle"
         case .listening: "Listening"
         case .transcribing: "Transcribing"
+        case .polishing: "Polishing"
         }
     }
 }
@@ -103,6 +106,8 @@ final class AppState {
         sourceIsExcluded = excluded
 
         phase = .listening
+        // Load the polish model while you speak, so it's ready on release.
+        Polisher.shared.prewarm()
         startTask = Task {
             do {
                 try await transcriber.start(localeID: localeID, logText: !excluded)
@@ -120,6 +125,8 @@ final class AppState {
         let source = sourceApp
         let startedAt = pressedAt ?? .now
         let excluded = sourceIsExcluded
+        // Shift held on release = paste exactly what was said.
+        let shiftHeld = NSEvent.modifierFlags.contains(.shift)
         phase = .transcribing
 
         Task {
@@ -145,9 +152,23 @@ final class AppState {
                 savedID = save(transcript, source: source, startedAt: startedAt, durationMs: durationMs)
             }
 
-            // 2. Hide the pill, then paste.
+            // 2. Polish a copy for pasting. raw_text above is never changed.
+            //    Any failure gives back the raw text.
+            phase = .polishing
+            let result = await Polisher.shared.polish(transcript.rawText, forceRaw: shiftHeld)
+            print("[Polish] \(Self.describe(result.outcome)) in \(result.elapsedMs) ms")
+
+            // 3. Hide the pill, then paste.
             phase = .idle
-            paste(transcript.rawText, source: source, savedID: savedID)
+            paste(result.text, source: source, savedID: savedID)
+        }
+    }
+
+    private static func describe(_ outcome: Polisher.Outcome) -> String {
+        switch outcome {
+        case .polished: "polished"
+        case .skipped(let why): "skipped (\(why))"
+        case .fellBack(let why): "pasted RAW (\(why))"
         }
     }
 
@@ -160,7 +181,6 @@ final class AppState {
         if let source, front != source.bundleID {
             print("[Paster] Note: you started in \(source.name), but \(front ?? "another app") is in front now. Pasting there.")
         }
-        // Phase 1: the pasted text is exactly the raw text.
         guard Paster.paste(text) else { return }
         print("[Paster] Pasted.")
 
