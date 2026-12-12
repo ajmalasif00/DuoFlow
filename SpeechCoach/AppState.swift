@@ -249,7 +249,7 @@ final class AppState {
 
     // MARK: Export
 
-    /// Writes ~/SpeechCoach/inbox/YYYY-MM-DD.json and shows it in Finder.
+    /// Writes ~/SpeechCoach/speech-engine/inbox/YYYY-MM-DD.json and shows it in Finder.
     func exportToday() {
         do {
             let (url, count) = try Exporter.exportToday(from: database)
