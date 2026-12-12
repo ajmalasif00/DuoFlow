@@ -24,6 +24,13 @@ struct MenuContent: View {
         Button("Open History") {
             show(WindowID.history)
         }
+        Button("Show Recap") {
+            show(WindowID.recap)
+        }
+        Button(appState.reviewer.isRunning ? "Reviewing Today…" : "Review Today Now") {
+            appState.reviewToday()
+        }
+        .disabled(appState.reviewer.isRunning)
         Button("Export Today") {
             appState.exportToday()
         }

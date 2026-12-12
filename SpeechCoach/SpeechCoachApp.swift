@@ -20,7 +20,7 @@ struct SpeechCoachApp: App {
                 .environment(appState)
                 .environment(permissions)
         } label: {
-            Image(systemName: appState.phase.symbolName)
+            MenuBarIcon(appState: appState)
         }
 
         // First-launch setup window. It opens by itself at launch
@@ -48,6 +48,28 @@ struct SpeechCoachApp: App {
                 .bringsWindowToFront()
         }
         .windowResizability(.contentSize)
+
+        Window("Recap", id: WindowID.recap) {
+            RecapView()
+                .environment(appState)
+                .bringsWindowToFront()
+        }
+        .defaultSize(width: 600, height: 680)
+    }
+}
+
+/// The menu bar icon. It's always on screen, so it also opens the Recap
+/// window when a "recap ready" notification is clicked.
+private struct MenuBarIcon: View {
+    let appState: AppState
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        Image(systemName: appState.phase.symbolName)
+            .onChange(of: appState.reviewer.recapRequest) {
+                NSApp.activate()
+                openWindow(id: WindowID.recap)
+            }
     }
 }
 
@@ -55,4 +77,5 @@ enum WindowID {
     static let setup = "setup"
     static let history = "history"
     static let settings = "settings"
+    static let recap = "recap"
 }

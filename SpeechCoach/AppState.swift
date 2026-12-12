@@ -58,6 +58,9 @@ final class AppState {
     /// Apps where dictation pastes but is never saved or logged.
     let excludedApps = ExcludedApps()
 
+    /// The automatic evening review (Phase 2b).
+    let reviewer = Reviewer()
+
     /// Recent dictations for the History window, newest first.
     private(set) var history: [Dictation] = []
     @ObservationIgnored private let database = Database()
@@ -83,6 +86,7 @@ final class AppState {
         applyTalkKeySetting()
         // Load the polish model now, so even the first dictation is fast enough.
         Polisher.shared.prewarm()
+        reviewer.startSchedule(database: database)
     }
 
     /// Re-reads the talk key from Settings.
@@ -262,6 +266,11 @@ final class AppState {
             NSApp.activate()
             alert.runModal()
         }
+    }
+
+    /// Runs the coach on today's dictations now.
+    func reviewToday() {
+        Task { await reviewer.review(database: database) }
     }
 
     func reloadHistory() {
