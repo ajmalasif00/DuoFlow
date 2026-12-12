@@ -51,6 +51,44 @@ enum Paster {
         return true
     }
 
+    // MARK: Spacing
+
+    /// What comes just before the cursor in the focused text field.
+    enum TextBeforeCursor {
+        case startOfText          // cursor at the very beginning
+        case character(Character) // the character right before the cursor
+        case unknown              // this app doesn't share its text
+    }
+
+    /// Reads the character before the cursor via Accessibility. Never blocks for long.
+    static func textBeforeCursor() -> TextBeforeCursor {
+        let system = AXUIElementCreateSystemWide()
+        AXUIElementSetMessagingTimeout(system, 0.25)
+
+        var focusedRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(system, kAXFocusedUIElementAttribute as CFString, &focusedRef) == .success,
+              let focusedRef, CFGetTypeID(focusedRef) == AXUIElementGetTypeID() else { return .unknown }
+        let focused = focusedRef as! AXUIElement
+        AXUIElementSetMessagingTimeout(focused, 0.25)
+
+        var rangeRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(focused, kAXSelectedTextRangeAttribute as CFString, &rangeRef) == .success,
+              let rangeRef, CFGetTypeID(rangeRef) == AXValueGetTypeID() else { return .unknown }
+        var selection = CFRange()
+        guard AXValueGetValue(rangeRef as! AXValue, .cfRange, &selection) else { return .unknown }
+        if selection.location <= 0 { return .startOfText }
+
+        // Ask for the two UTF-16 units before the cursor (enough for an emoji), keep the last character.
+        let length = min(2, selection.location)
+        var before = CFRange(location: selection.location - length, length: length)
+        guard let beforeValue = AXValueCreate(.cfRange, &before) else { return .unknown }
+        var stringRef: CFTypeRef?
+        guard AXUIElementCopyParameterizedAttributeValue(focused, kAXStringForRangeParameterizedAttribute as CFString,
+                                                        beforeValue, &stringRef) == .success,
+              let string = stringRef as? String, let last = string.last else { return .unknown }
+        return .character(last)
+    }
+
     // MARK: Keyboard
 
     private static func pressCommandV() {

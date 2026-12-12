@@ -105,8 +105,9 @@ final class Polisher {
 
     /// Call when the talk key goes DOWN, so the model is loaded by the time you finish speaking.
     func prewarm() {
-        guard isEnabled, isModelAvailable, warmSession == nil else { return }
-        let session = makeSession()
+        guard isEnabled, isModelAvailable else { return }
+        // Re-warm an existing session too: macOS may have unloaded the model while idle.
+        let session = warmSession ?? makeSession()
         session.prewarm()
         warmSession = session
     }

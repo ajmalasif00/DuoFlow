@@ -81,6 +81,8 @@ final class AppState {
         hotkey.onPress = { [weak self] in self?.talkKeyPressed() }
         hotkey.onRelease = { [weak self] in self?.talkKeyReleased() }
         applyTalkKeySetting()
+        // Load the polish model now, so even the first dictation is fast enough.
+        Polisher.shared.prewarm()
     }
 
     /// Re-reads the talk key from Settings.
@@ -181,12 +183,36 @@ final class AppState {
         if let source, front != source.bundleID {
             print("[Paster] Note: you started in \(source.name), but \(front ?? "another app") is in front now. Pasting there.")
         }
-        guard Paster.paste(text) else { return }
-        print("[Paster] Pasted.")
+        let space = needsLeadingSpace(before: text, in: front)
+        guard Paster.paste(space ? " " + text : text) else { return }
+        print(space ? "[Paster] Pasted (with a space in front)." : "[Paster] Pasted.")
+        lastPaste = (front, .now)
 
         if let savedID {
             database.setPastedText(text, for: savedID)
             reloadHistory()
+        }
+    }
+
+    /// The app and time of the last paste, for apps that don't share their text.
+    @ObservationIgnored private var lastPaste: (bundleID: String?, at: Date)?
+
+    /// True when the new text would otherwise stick to the word before the cursor.
+    private func needsLeadingSpace(before text: String, in frontBundleID: String?) -> Bool {
+        // Text starting with a space or punctuation joins on as it is.
+        guard let first = text.first, first.isLetter || first.isNumber else { return false }
+
+        switch Paster.textBeforeCursor() {
+        case .startOfText:
+            return false
+        case .character(let c):
+            // No space after whitespace or an opening bracket/quote.
+            if c.isWhitespace || "([{\"'“‘".contains(c) { return false }
+            return true
+        case .unknown:
+            // Can't see the text: assume you're continuing if you dictated here in the last minute.
+            guard let lastPaste, lastPaste.bundleID == frontBundleID else { return false }
+            return Date.now.timeIntervalSince(lastPaste.at) < 60
         }
     }
 
