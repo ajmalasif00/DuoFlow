@@ -1,0 +1,315 @@
+{
+  "space": {
+    "$type": "dimension",
+    "xxs": {
+      "$value": "{base.size.4}"
+    },
+    "xs": {
+      "$value": "{base.size.8}"
+    },
+    "s": {
+      "$value": "{base.size.12}"
+    },
+    "m": {
+      "$value": "{base.size.16}"
+    },
+    "l": {
+      "$value": "{base.size.20}"
+    },
+    "xl": {
+      "$value": "{base.size.24}"
+    },
+    "xxl": {
+      "$value": "{base.size.32}"
+    },
+    "screenVertical": {
+      "$value": "{base.size.28}",
+      "$description": "Top and bottom padding of a screen."
+    },
+    "edge": {
+      "$value": "{base.size.1}",
+      "$description": "Room for an outline at the edge of a scroll view."
+    },
+    "tight": {
+      "$value": "{base.size.2}",
+      "$description": "A title and its detail line."
+    },
+    "tag": {
+      "$value": "{base.size.3}",
+      "$description": "Vertical padding of small tags."
+    },
+    "chip": {
+      "$value": "{base.size.5}",
+      "$description": "Vertical padding of chips; icon gap in a chip."
+    },
+    "snug": {
+      "$value": "{base.size.6}",
+      "$description": "Small stacks."
+    },
+    "cozy": {
+      "$value": "{base.size.10}",
+      "$description": "Chip sides, training card rows, comparison panels."
+    },
+    "pill": {
+      "$value": "{base.size.14}",
+      "$description": "Sides of the live dictation pill."
+    },
+    "section": {
+      "$value": "{base.size.22}",
+      "$description": "Between Recap sections."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "card": {
+      "$value": "{base.size.12}"
+    },
+    "inner": {
+      "$value": "{base.size.10}"
+    },
+    "panel": {
+      "$value": "{base.size.8}",
+      "$description": "Grey panels in the older windows."
+    },
+    "chip": {
+      "$value": "{base.size.6}",
+      "$description": "Word chips in History."
+    },
+    "swatch": {
+      "$value": "{base.size.2}",
+      "$description": "Chart legend swatch."
+    }
+  },
+  "stroke": {
+    "$type": "dimension",
+    "thin": {
+      "$value": "{base.size.1}"
+    },
+    "medium": {
+      "$value": "{base.size.1-5}"
+    },
+    "regular": {
+      "$value": "{base.size.2}"
+    },
+    "strong": {
+      "$value": "{base.size.3}"
+    },
+    "heavy": {
+      "$value": "{base.size.4}",
+      "$description": "Ring around the current animal."
+    },
+    "ring": {
+      "$value": "{base.size.10}",
+      "$description": "Progress ring."
+    }
+  },
+  "tracking": {
+    "$type": "dimension",
+    "label": {
+      "$value": "{base.size.0-88}",
+      "$description": "Uppercase labels: 0.08 em of 11 pt."
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "pressed": {
+      "$value": "{base.alpha.80}",
+      "$description": "Pressed cards and filled buttons."
+    },
+    "pressedQuiet": {
+      "$value": "{base.alpha.60}",
+      "$description": "Pressed text buttons."
+    },
+    "panel": {
+      "$value": "{base.alpha.8}",
+      "$description": "Grey panel and chip fills."
+    },
+    "chartFill": {
+      "$value": "{base.alpha.12}",
+      "$description": "Fill of the \"now\" shape."
+    },
+    "flagFill": {
+      "$value": "{base.alpha.18}",
+      "$description": "Unsure words in History."
+    },
+    "line": {
+      "$value": "{base.alpha.60}",
+      "$description": "Unsure word outline; the trail path."
+    },
+    "diffFill": {
+      "$value": "{base.alpha.22}",
+      "$description": "Changed words in the comparison."
+    },
+    "artwork": {
+      "$value": "{base.alpha.35}",
+      "$description": "World picture behind a moment."
+    },
+    "muted": {
+      "$value": "{base.alpha.50}",
+      "$description": "Rings around passed animals."
+    },
+    "supporting": {
+      "$value": "{base.alpha.75}",
+      "$description": "Placeholder text on the board."
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fade": {
+      "$value": "{base.time.200}",
+      "$description": "Reduce Motion cross-fade."
+    },
+    "celebrateFade": {
+      "$value": "{base.time.300}",
+      "$description": "Reduce Motion cross-fade for celebrations."
+    },
+    "change": {
+      "$value": "{base.time.350}",
+      "$description": "State changes."
+    },
+    "draw": {
+      "$value": "{base.time.800}",
+      "$description": "The spider chart growing."
+    },
+    "celebrate": {
+      "$value": "{base.time.1200}"
+    },
+    "breathe": {
+      "$value": "{base.time.1400}",
+      "$description": "The awake animal moving."
+    }
+  },
+  "hitArea": {
+    "$type": "dimension",
+    "$value": "{base.size.44}",
+    "$description": "Smallest clickable size."
+  },
+  "font": {
+    "$type": "typography",
+    "display": {
+      "$value": {
+        "fontFamily": "{base.font.family.serif}",
+        "fontSize": "{base.font.size.30}",
+        "fontWeight": "{base.font.weight.semibold}"
+      },
+      "$description": "New York: word of the day, moment titles."
+    },
+    "greeting": {
+      "$value": {
+        "fontFamily": "{base.font.family.serif}",
+        "fontSize": "{base.font.size.28}",
+        "fontWeight": "{base.font.weight.semibold}"
+      }
+    },
+    "phrase": {
+      "$value": {
+        "fontFamily": "{base.font.family.serif}",
+        "fontSize": "{base.font.size.22}",
+        "fontWeight": "{base.font.weight.semibold}"
+      },
+      "$description": "The upgrade phrase."
+    },
+    "quote": {
+      "$value": {
+        "fontFamily": "{base.font.family.serif}",
+        "fontSize": "{base.font.size.15}"
+      },
+      "$description": "The user's own sentences."
+    },
+    "title": {
+      "$value": {
+        "fontFamily": "{base.font.family.sans}",
+        "fontSize": "{base.font.size.17}",
+        "fontWeight": "{base.font.weight.semibold}"
+      },
+      "$description": "Screen titles."
+    },
+    "headline": {
+      "$value": {
+        "fontFamily": "{base.font.family.sans}",
+        "fontSize": "{base.font.size.14}",
+        "fontWeight": "{base.font.weight.semibold}"
+      },
+      "$description": "Card titles, aspect names."
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{base.font.family.sans}",
+        "fontSize": "{base.font.size.14}"
+      }
+    },
+    "callout": {
+      "$value": {
+        "fontFamily": "{base.font.family.sans}",
+        "fontSize": "{base.font.size.13}"
+      }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{base.font.family.sans}",
+        "fontSize": "{base.font.size.12}"
+      },
+      "$description": "Meta: app, time."
+    },
+    "sectionLabel": {
+      "$value": {
+        "fontFamily": "{base.font.family.sans}",
+        "fontSize": "{base.font.size.11}",
+        "fontWeight": "{base.font.weight.semibold}"
+      },
+      "$description": "Uppercase card labels. Use .sectionLabelText() for the tracking."
+    },
+    "score": {
+      "$value": {
+        "fontFamily": "{base.font.family.rounded}",
+        "fontSize": "{base.font.size.24}",
+        "fontWeight": "{base.font.weight.bold}"
+      },
+      "$description": "\"52 → 68\"",
+      "$extensions": {
+        "org.molades.swift": {
+          "monospacedDigit": true
+        }
+      }
+    },
+    "appName": {
+      "$value": {
+        "fontFamily": "{base.font.family.serif}",
+        "fontSize": "{base.font.size.17}",
+        "fontWeight": "{base.font.weight.semibold}"
+      },
+      "$description": "The app name in the sidebar."
+    },
+    "icon": {
+      "$value": {
+        "fontFamily": "{base.font.family.sans}",
+        "fontSize": "{base.font.size.11}",
+        "fontWeight": "{base.font.weight.semibold}"
+      },
+      "$description": "Small symbols: arrows, chevrons."
+    },
+    "iconSmall": {
+      "$value": {
+        "fontFamily": "{base.font.family.sans}",
+        "fontSize": "{base.font.size.10}",
+        "fontWeight": "{base.font.weight.bold}"
+      },
+      "$description": "Ticks inside chips."
+    },
+    "pill": {
+      "$value": {
+        "fontFamily": "{base.font.family.sans}",
+        "fontSize": "{base.font.size.13}",
+        "fontWeight": "{base.font.weight.medium}"
+      },
+      "$description": "The live dictation pill."
+    },
+    "trailSymbol": {
+      "$value": {
+        "fontFamily": "{base.font.family.sans}",
+        "fontSize": "{base.font.size.26}"
+      },
+      "$description": "Paw print on the next animal."
+    }
+  }
+}

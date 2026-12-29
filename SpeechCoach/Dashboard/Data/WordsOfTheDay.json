@@ -1,0 +1,304 @@
+{
+  "Designer": [
+    {
+      "word": "friction",
+      "meaning": "Anything that slows a person down or makes a task harder.",
+      "example": "We removed one step to reduce friction at checkout."
+    },
+    {
+      "word": "affordance",
+      "meaning": "A visual hint about what something does.",
+      "example": "The raised edge is an affordance that says you can drag it."
+    },
+    {
+      "word": "nuance",
+      "meaning": "A small but important difference.",
+      "example": "There's a nuance between hiding a button and disabling it."
+    },
+    {
+      "word": "streamline",
+      "meaning": "To make something simpler and faster.",
+      "example": "Let's streamline the sign-up to two screens."
+    },
+    {
+      "word": "intuitive",
+      "meaning": "Easy to understand without being told.",
+      "example": "The new menu feels more intuitive to first-time users."
+    },
+    {
+      "word": "rationale",
+      "meaning": "The reasoning behind a decision.",
+      "example": "I'll walk you through the rationale for this layout."
+    },
+    {
+      "word": "trade-off",
+      "meaning": "Giving up one thing to gain another.",
+      "example": "The trade-off is fewer options for a cleaner screen."
+    },
+    {
+      "word": "iterate",
+      "meaning": "To improve something in repeated rounds.",
+      "example": "We can ship this and iterate after feedback."
+    },
+    {
+      "word": "cohesive",
+      "meaning": "Fitting together well as a whole.",
+      "example": "The icons now feel cohesive across the app."
+    },
+    {
+      "word": "clutter",
+      "meaning": "Too many things in one place.",
+      "example": "Removing the banner cuts the clutter at the top."
+    },
+    {
+      "word": "prioritise",
+      "meaning": "To decide what matters most and do it first.",
+      "example": "Let's prioritise the mobile flow this week."
+    },
+    {
+      "word": "ambiguous",
+      "meaning": "Unclear, with more than one possible meaning.",
+      "example": "The label is ambiguous, so people hesitate."
+    },
+    {
+      "word": "constraint",
+      "meaning": "A limit you have to work within.",
+      "example": "The main constraint is the width of the sidebar."
+    },
+    {
+      "word": "refine",
+      "meaning": "To make small improvements.",
+      "example": "I'll refine the spacing before the review."
+    },
+    {
+      "word": "compelling",
+      "meaning": "So interesting that you pay attention.",
+      "example": "The second headline is more compelling."
+    },
+    {
+      "word": "subtle",
+      "meaning": "Small and not obvious.",
+      "example": "A subtle shadow helps the card stand out."
+    },
+    {
+      "word": "consistent",
+      "meaning": "Done the same way every time.",
+      "example": "Keep the button order consistent on every page."
+    },
+    {
+      "word": "hierarchy",
+      "meaning": "The order of importance.",
+      "example": "The hierarchy is clearer when the price comes first."
+    },
+    {
+      "word": "legible",
+      "meaning": "Easy to read.",
+      "example": "The caption isn't legible on a photo."
+    },
+    {
+      "word": "align",
+      "meaning": "To agree, or to bring into line.",
+      "example": "Can we align on the scope before Friday?"
+    },
+    {
+      "word": "feasible",
+      "meaning": "Possible to do with what you have.",
+      "example": "Is the animation feasible in this release?"
+    },
+    {
+      "word": "overlook",
+      "meaning": "To miss or fail to notice.",
+      "example": "Users overlook the filter because it's grey."
+    },
+    {
+      "word": "emphasise",
+      "meaning": "To give something more importance.",
+      "example": "Let's emphasise the total, not the discount."
+    },
+    {
+      "word": "seamless",
+      "meaning": "Smooth, with no visible joins.",
+      "example": "The switch from web to mobile should feel seamless."
+    },
+    {
+      "word": "bottleneck",
+      "meaning": "The point where work slows down.",
+      "example": "Approvals are the bottleneck in this process."
+    },
+    {
+      "word": "insight",
+      "meaning": "A useful understanding of something.",
+      "example": "The interviews gave us one clear insight."
+    },
+    {
+      "word": "redundant",
+      "meaning": "Not needed, because it repeats something.",
+      "example": "The second confirmation is redundant."
+    },
+    {
+      "word": "versatile",
+      "meaning": "Useful in many situations.",
+      "example": "This card is versatile enough for every list."
+    },
+    {
+      "word": "distill",
+      "meaning": "To reduce something to its most important part.",
+      "example": "Let me distill the feedback into three points."
+    },
+    {
+      "word": "anticipate",
+      "meaning": "To expect something and prepare for it.",
+      "example": "We should anticipate questions about pricing."
+    },
+    {
+      "word": "coherent",
+      "meaning": "Clear and logical from start to end.",
+      "example": "The story is more coherent with this order."
+    },
+    {
+      "word": "tangible",
+      "meaning": "Real enough to see or measure.",
+      "example": "A prototype makes the idea tangible."
+    },
+    {
+      "word": "scope",
+      "meaning": "How much is included in a piece of work.",
+      "example": "Dark mode is out of scope for now."
+    },
+    {
+      "word": "deliberate",
+      "meaning": "Done on purpose, with care.",
+      "example": "The empty space is deliberate."
+    },
+    {
+      "word": "discoverable",
+      "meaning": "Easy to find.",
+      "example": "The shortcut isn't discoverable enough."
+    },
+    {
+      "word": "validate",
+      "meaning": "To check that something is right.",
+      "example": "We'll validate the idea with five users."
+    },
+    {
+      "word": "concise",
+      "meaning": "Short and clear.",
+      "example": "A concise error message works better here."
+    },
+    {
+      "word": "robust",
+      "meaning": "Strong, and unlikely to break.",
+      "example": "We need a robust layout for long names."
+    },
+    {
+      "word": "elegant",
+      "meaning": "Simple and clever at the same time.",
+      "example": "That's an elegant way to show progress."
+    },
+    {
+      "word": "contrast",
+      "meaning": "A clear difference between two things.",
+      "example": "The text needs more contrast on green."
+    },
+    {
+      "word": "clarify",
+      "meaning": "To make something easier to understand.",
+      "example": "Could you clarify what the client expects?"
+    },
+    {
+      "word": "momentum",
+      "meaning": "Energy that keeps things moving.",
+      "example": "Let's not lose momentum after the launch."
+    },
+    {
+      "word": "engaging",
+      "meaning": "Holding your interest.",
+      "example": "The first screen should be more engaging."
+    },
+    {
+      "word": "granular",
+      "meaning": "Very detailed.",
+      "example": "Do we need such granular settings?"
+    },
+    {
+      "word": "holistic",
+      "meaning": "Looking at the whole, not only the parts.",
+      "example": "Let's take a holistic look at onboarding."
+    },
+    {
+      "word": "pivot",
+      "meaning": "To change direction.",
+      "example": "We may need to pivot after the test."
+    },
+    {
+      "word": "leverage",
+      "meaning": "To use something you already have.",
+      "example": "We can leverage the existing components."
+    },
+    {
+      "word": "outcome",
+      "meaning": "The final result.",
+      "example": "The outcome matters more than the feature."
+    },
+    {
+      "word": "overwhelm",
+      "meaning": "To give someone more than they can handle.",
+      "example": "Ten choices will overwhelm new users."
+    },
+    {
+      "word": "familiar",
+      "meaning": "Known, and easy to recognise.",
+      "example": "A familiar pattern is safer here."
+    },
+    {
+      "word": "polished",
+      "meaning": "Finished to a high standard.",
+      "example": "The deck looks polished now."
+    },
+    {
+      "word": "perceive",
+      "meaning": "To notice or understand in a certain way.",
+      "example": "Users perceive the app as slow."
+    },
+    {
+      "word": "reinforce",
+      "meaning": "To make an idea stronger.",
+      "example": "The colour should reinforce the message."
+    },
+    {
+      "word": "restraint",
+      "meaning": "Holding back, using only what is needed.",
+      "example": "The design shows restraint with colour."
+    },
+    {
+      "word": "tailor",
+      "meaning": "To adjust something for one person or group.",
+      "example": "We can tailor the demo to each client."
+    },
+    {
+      "word": "threshold",
+      "meaning": "The point where something changes.",
+      "example": "What's the threshold for showing a warning?"
+    },
+    {
+      "word": "viable",
+      "meaning": "Able to work in practice.",
+      "example": "Only two of the options are viable."
+    },
+    {
+      "word": "articulate",
+      "meaning": "To express an idea clearly.",
+      "example": "She articulated the problem in one line."
+    },
+    {
+      "word": "convey",
+      "meaning": "To communicate a feeling or an idea.",
+      "example": "The illustration conveys trust."
+    },
+    {
+      "word": "empathy",
+      "meaning": "Understanding how someone else feels.",
+      "example": "Good support copy shows empathy."
+    }
+  ]
+}

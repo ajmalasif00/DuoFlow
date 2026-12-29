@@ -45,7 +45,7 @@ private struct HistoryRow: View {
     let dictation: Dictation
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
+        VStack(alignment: .leading, spacing: Theme.Space.tag) {
             HStack {
                 Text(dictation.sourceAppName)
                     .font(.headline)
@@ -58,7 +58,7 @@ private struct HistoryRow: View {
                 .lineLimit(2)
                 .foregroundStyle(.secondary)
         }
-        .padding(.vertical, 3)
+        .padding(.vertical, Theme.Space.tag)
     }
 }
 
@@ -79,14 +79,14 @@ private struct DictationDetail: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: Theme.Space.xl) {
                 // Where and when
                 Text("\(dictation.sourceAppName) · \(dictation.createdAt.formatted(date: .abbreviated, time: .standard)) · held \(dictation.durationMs) ms · \(dictation.locale)")
                     .font(.callout)
                     .foregroundStyle(.secondary)
 
                 // The raw transcript, exactly as returned
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Theme.Space.xs) {
                     Text("Raw transcript").font(.headline)
                     Text(dictation.rawText)
                         .font(.title3)
@@ -101,7 +101,7 @@ private struct DictationDetail: View {
                 RawPolishedView(raw: dictation.rawText, pasted: dictation.pastedText)
 
                 // Each word with its confidence
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Theme.Space.xs) {
                     HStack {
                         Text("Words").font(.headline)
                         Spacer()
@@ -112,14 +112,14 @@ private struct DictationDetail: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
-                    FlowLayout(spacing: 6) {
+                    FlowLayout(spacing: Theme.Space.snug) {
                         ForEach(Array(dictation.words.enumerated()), id: \.offset) { _, word in
                             WordChip(word: word)
                         }
                     }
                 }
             }
-            .padding(24)
+            .padding(Theme.Space.xl)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -131,19 +131,19 @@ private struct WordChip: View {
     private var isLow: Bool { word.isLowConfidence }
 
     var body: some View {
-        VStack(spacing: 2) {
+        VStack(spacing: Theme.Space.tight) {
             Text(word.word)
             Text(word.confidence.map { String(format: "%.2f", $0) } ?? "–")
                 .font(.caption2.monospacedDigit())
-                .foregroundStyle(isLow ? .orange : .secondary)
+                .foregroundStyle(isLow ? Theme.Status.attention : .secondary)
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .background(isLow ? Color.orange.opacity(0.18) : Color.secondary.opacity(0.08),
-                    in: RoundedRectangle(cornerRadius: 6))
+        .padding(.horizontal, Theme.Space.xs)
+        .padding(.vertical, Theme.Space.xxs)
+        .background(isLow ? Theme.Status.attention.opacity(Theme.Opacity.flagFill) : Color.secondary.opacity(Theme.Opacity.panel),
+                    in: RoundedRectangle(cornerRadius: Theme.Radius.chip))
         .overlay {
             if isLow {
-                RoundedRectangle(cornerRadius: 6).strokeBorder(.orange.opacity(0.6))
+                RoundedRectangle(cornerRadius: Theme.Radius.chip).strokeBorder(Theme.Status.attention.opacity(Theme.Opacity.line))
             }
         }
         .help(timingText)

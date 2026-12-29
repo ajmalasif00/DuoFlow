@@ -55,9 +55,9 @@ private struct PillView: View {
     @Environment(AppState.self) private var appState
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Theme.Space.xs) {
             Image(systemName: appState.phase.symbolName)
-                .foregroundStyle(appState.phase == .listening ? .red : .secondary)
+                .foregroundStyle(appState.phase == .listening ? Theme.Status.recording : .secondary)
                 .symbolEffect(.pulse, isActive: appState.phase == .listening)
 
             Text(displayText)
@@ -65,9 +65,9 @@ private struct PillView: View {
                 .truncationMode(.head)
                 .foregroundStyle(appState.transcriber.liveText.isEmpty || appState.phase == .polishing ? .secondary : .primary)
         }
-        .font(.system(size: 13, weight: .medium))
-        .padding(.horizontal, 14)
-        .padding(.vertical, 8)
+        .font(Theme.Fonts.pill)
+        .padding(.horizontal, Theme.Space.pill)
+        .padding(.vertical, Theme.Space.xs)
         .glassEffect(.regular, in: .capsule)
         .frame(maxWidth: 520)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

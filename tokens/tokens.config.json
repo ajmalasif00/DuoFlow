@@ -1,0 +1,99 @@
+{
+  "theme": "Theme",
+  "swift": "SpeechCoach/DesignSystem/Theme.generated.swift",
+  "catalog": "SpeechCoach/DesignSystem/Tokens.xcassets",
+  "layers": [
+    {
+      "file": "base.tokens.json",
+      "tier": "base"
+    },
+    {
+      "file": "semantic.tokens.json",
+      "tier": "semantic"
+    },
+    {
+      "file": "semantic.light.tokens.json",
+      "tier": "semantic",
+      "group": "mode",
+      "option": "light"
+    },
+    {
+      "file": "semantic.dark.tokens.json",
+      "tier": "semantic",
+      "group": "mode",
+      "option": "dark"
+    }
+  ],
+  "contrast": [
+    [
+      "color.textPrimary",
+      "color.background",
+      4.5
+    ],
+    [
+      "color.textPrimary",
+      "color.card",
+      4.5
+    ],
+    [
+      "color.textSecondary",
+      "color.background",
+      4.5
+    ],
+    [
+      "color.textSecondary",
+      "color.card",
+      4.5
+    ],
+    [
+      "color.textTertiary",
+      "color.background",
+      4.5
+    ],
+    [
+      "color.textTertiary",
+      "color.card",
+      4.5
+    ],
+    [
+      "color.board",
+      "color.background",
+      4.5
+    ],
+    [
+      "color.board",
+      "color.card",
+      4.5
+    ],
+    [
+      "color.onBoard",
+      "color.board",
+      4.5
+    ],
+    [
+      "color.onRewardFill",
+      "color.reward",
+      4.5
+    ],
+    [
+      "color.onReward",
+      "color.rewardSurface",
+      4.5
+    ],
+    [
+      "color.reward",
+      "color.boardSurface",
+      4.5
+    ],
+    [
+      "color.started",
+      "color.card",
+      3
+    ],
+    [
+      "color.board",
+      "color.hairline",
+      3
+    ]
+  ]
+}

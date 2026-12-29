@@ -68,7 +68,7 @@ private struct ExcludedAppRow: View {
     }
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Theme.Space.xs) {
             if let appURL {
                 Image(nsImage: NSWorkspace.shared.icon(forFile: appURL.path))
                     .resizable()

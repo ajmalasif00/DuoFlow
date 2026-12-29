@@ -15,6 +15,13 @@ struct MenuContent: View {
     var body: some View {
         @Bindable var appState = appState
 
+        Button("Open DuoFlow") {
+            show(WindowID.dashboard)
+        }
+        .keyboardShortcut("o")
+
+        Divider()
+
         Text("Status: \(appState.phase.label)")
 
         Text(lastTranscriptPreview)
@@ -23,9 +30,6 @@ struct MenuContent: View {
 
         Button("Open History") {
             show(WindowID.history)
-        }
-        Button("Show Recap") {
-            show(WindowID.recap)
         }
         Button(appState.reviewer.isRunning ? "Reviewing Today…" : "Review Today Now") {
             appState.reviewToday()
@@ -69,7 +73,7 @@ struct MenuContent: View {
 
         Divider()
 
-        Button("Quit SpeechCoach") {
+        Button("Quit DuoFlow") {
             NSApp.terminate(nil)
         }
         .keyboardShortcut("q")
@@ -78,6 +82,7 @@ struct MenuContent: View {
     /// Opens a window (or finds it if it's already open) and brings it to the front.
     private func show(_ id: String) {
         print("[Window] Opening \(id)")
+        if id == WindowID.dashboard { DockIcon.show() }
         NSApp.activate()
         openWindow(id: id)
         // If the window was already open behind other apps, lift it up too.

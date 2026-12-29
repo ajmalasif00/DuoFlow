@@ -15,7 +15,7 @@ struct RecapView: View {
             if let feedback = reviewer.latest {
                 ScrollView {
                     RecapContent(feedback: feedback)
-                        .padding(24)
+                        .padding(Theme.Space.xl)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             } else {
@@ -28,7 +28,7 @@ struct RecapView: View {
             }
             Divider()
             ReviewBar()
-                .padding(12)
+                .padding(Theme.Space.s)
         }
         .frame(minWidth: 520, idealWidth: 600, minHeight: 480, idealHeight: 680)
     }
@@ -52,7 +52,7 @@ struct ReviewBar: View {
                     .foregroundStyle(.secondary)
             case .failed(let message):
                 Label(message, systemImage: "exclamationmark.triangle")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Theme.Status.attention)
                     .lineLimit(2)
                     .textSelection(.enabled)
             }
@@ -77,9 +77,9 @@ private struct RecapContent: View {
     let feedback: Feedback
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
+        VStack(alignment: .leading, spacing: Theme.Space.section) {
             // Header
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Theme.Space.xxs) {
                 Text(dayTitle).font(.title2.bold())
                 Text(stageLine).foregroundStyle(.secondary)
             }
@@ -136,7 +136,7 @@ private struct RecapContent: View {
     }
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Space.xs) {
             Text(title).font(.headline)
             content()
         }
@@ -149,7 +149,7 @@ private struct DiagnosisProgress: View {
     var body: some View {
         let days = progress.days_with_dictation ?? 0, daysNeeded = max(progress.days_needed ?? 5, 1)
         let words = progress.words_total ?? 0, wordsNeeded = max(progress.words_needed ?? 1500, 1)
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Theme.Space.snug) {
             ProgressView(value: min(Double(days) / Double(daysNeeded), 1)) {
                 Text("Day \(days) of \(daysNeeded)")
             }
@@ -165,8 +165,8 @@ private struct IssueCard: View {
     let issue: Feedback.Issue
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
+        VStack(alignment: .leading, spacing: Theme.Space.snug) {
+            HStack(alignment: .firstTextBaseline, spacing: Theme.Space.snug) {
                 Text(issue.said).strikethrough().foregroundStyle(.secondary)
                 Image(systemName: "arrow.right").foregroundStyle(.tertiary)
                 Text(issue.better).bold()
@@ -177,9 +177,9 @@ private struct IssueCard: View {
                     .font(.caption).foregroundStyle(.tertiary)
             }
         }
-        .padding(12)
+        .padding(Theme.Space.s)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+        .panelBackground()
         .textSelection(.enabled)
     }
 }
@@ -188,7 +188,7 @@ private struct MetricsRow: View {
     let metrics: Feedback.Metrics
 
     var body: some View {
-        HStack(spacing: 24) {
+        HStack(spacing: Theme.Space.xl) {
             stat("\(metrics.words_total)", "words")
             stat("\(metrics.dictations_total)", "dictations")
             stat(metrics.minutes_spoken.formatted(.number.precision(.fractionLength(1))), "minutes")
@@ -197,7 +197,7 @@ private struct MetricsRow: View {
     }
 
     private func stat(_ value: String, _ label: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Theme.Space.tight) {
             Text(value).font(.title3.monospacedDigit().bold())
             Text(label).font(.caption).foregroundStyle(.secondary)
         }
@@ -231,9 +231,9 @@ private struct SkillRow: View {
 
     private var color: Color {
         switch skill.state {
-        case "mastered": .green
+        case "mastered": Theme.Status.good
         case "active": .accentColor
-        case "refresh": .orange
+        case "refresh": Theme.Status.attention
         default: .secondary
         }
     }

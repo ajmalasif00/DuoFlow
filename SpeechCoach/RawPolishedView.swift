@@ -55,7 +55,7 @@ enum WordDiff {
         for (index, token) in tokens.enumerated() {
             var piece = AttributedString(token.text)
             if !keep.contains(index) {
-                piece.backgroundColor = color.opacity(0.22)
+                piece.backgroundColor = color.opacity(Theme.Opacity.diffFill)
                 if strike { piece.strikethroughStyle = .single }
             }
             out += piece
@@ -78,16 +78,16 @@ struct RawPolishedView: View {
         let b = WordDiff.tokens(polished)
         let (keepA, keepB) = WordDiff.common(a, b)
 
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: Theme.Space.s) {
             column(title: "What you said",
-                   text: WordDiff.highlighted(a, keep: keepA, color: .red, strike: true))
+                   text: WordDiff.highlighted(a, keep: keepA, color: Theme.Status.removed, strike: true))
             column(title: wasPolished ? "What was pasted" : "What was pasted (unchanged)",
-                   text: WordDiff.highlighted(b, keep: keepB, color: .green, strike: false))
+                   text: WordDiff.highlighted(b, keep: keepB, color: Theme.Status.added, strike: false))
         }
     }
 
     private func column(title: String, text: AttributedString) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Theme.Space.snug) {
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -95,8 +95,8 @@ struct RawPolishedView: View {
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(10)
-        .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+        .padding(Theme.Space.cozy)
+        .panelBackground()
     }
 }
 

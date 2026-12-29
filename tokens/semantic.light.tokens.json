@@ -1,0 +1,61 @@
+{
+  "color": {
+    "$type": "color",
+    "board": {
+      "$value": "{base.color.green.700}",
+      "$description": "Headings, progress, \"now\" shape, Fix tag, links."
+    },
+    "boardSurface": {
+      "$value": "{base.color.green.700}",
+      "$description": "Sidebar and moment background."
+    },
+    "reward": {
+      "$value": "{base.color.cream.200}",
+      "$description": "Sidebar text and active item, Grow tag fill."
+    },
+    "rewardSurface": {
+      "$value": "{base.color.cream.200}",
+      "$description": "The upgrade card."
+    },
+    "onReward": {
+      "$value": "{base.color.green.700}",
+      "$description": "Text on rewardSurface."
+    },
+    "onBoard": {
+      "$value": "{base.color.cream.200}",
+      "$description": "Text on a board fill (Fix tag, \"now\" stage, filled buttons)."
+    },
+    "onRewardFill": {
+      "$value": "{base.color.green.700}",
+      "$description": "Text on a reward fill (Grow tag, selected sidebar item)."
+    },
+    "background": {
+      "$value": "{base.color.paper.50}",
+      "$description": "Window background."
+    },
+    "card": {
+      "$value": "{base.color.paper.0}",
+      "$description": "Cards."
+    },
+    "hairline": {
+      "$value": "{base.color.paper.200}",
+      "$description": "Borders, dividers, chart rings."
+    },
+    "textPrimary": {
+      "$value": "{base.color.green.900}",
+      "$description": "Main text."
+    },
+    "textSecondary": {
+      "$value": "{base.color.grey.700}",
+      "$description": "Supporting text."
+    },
+    "textTertiary": {
+      "$value": "{base.color.grey.650}",
+      "$description": "Labels, timestamps."
+    },
+    "started": {
+      "$value": "{base.color.grey.400}",
+      "$description": "The dashed \"when you started\" shape."
+    }
+  }
+}

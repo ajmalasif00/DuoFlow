@@ -11,14 +11,16 @@ import SwiftUI
 struct SetupView: View {
     @Environment(Permissions.self) private var permissions
     @Environment(\.dismissWindow) private var dismissWindow
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Set up SpeechCoach")
+        VStack(alignment: .leading, spacing: Theme.Space.l) {
+            VStack(alignment: .leading, spacing: Theme.Space.xxs) {
+                Text("Set up DuoFlow")
                     .font(.title2.bold())
-                Text("SpeechCoach needs three permissions. Everything stays on this Mac.")
+                Text("DuoFlow needs three permissions. Dictation and polish stay on this Mac. The evening review sends that day's text to Anthropic through Claude Code; you can turn it off in Settings.")
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             PermissionRow(
@@ -42,7 +44,7 @@ struct SetupView: View {
             PermissionRow(
                 symbol: "accessibility",
                 title: "Accessibility",
-                explanation: "To paste the text where your cursor is. Turn on SpeechCoach in the System Settings list that opens.",
+                explanation: "To paste the text where your cursor is. Turn on DuoFlow in the System Settings list that opens.",
                 granted: permissions.accessibility
             ) {
                 permissions.requestAccessibility()
@@ -50,12 +52,18 @@ struct SetupView: View {
 
             HStack {
                 Spacer()
-                Button("Done") { dismissWindow() }
+                Button("Done") {
+                    dismissWindow()
+                    // The first time, carry on to the Welcome moment.
+                    if !DashboardMemory.loadSaved().seenMoments.contains("welcome") {
+                        openWindow(id: WindowID.dashboard)
+                    }
+                }
                     .keyboardShortcut(.defaultAction)
                     .disabled(!permissions.allGranted)
             }
         }
-        .padding(24)
+        .padding(Theme.Space.xl)
         .frame(width: 460)
         // Accessibility changes in System Settings send no notification,
         // so check every second while this window is open.
@@ -76,25 +84,25 @@ private struct PermissionRow: View {
     let grant: () -> Void
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: Theme.Space.s) {
             Image(systemName: symbol)
                 .font(.title2)
                 .frame(width: 28)
                 .foregroundStyle(.tint)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Theme.Space.tight) {
                 Text(title).font(.headline)
                 Text(explanation)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            Spacer(minLength: 12)
+            Spacer(minLength: Theme.Space.s)
 
             if granted {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.title2)
-                    .foregroundStyle(.green)
+                    .foregroundStyle(Theme.Status.good)
                     .accessibilityLabel("Granted")
             } else {
                 Button("Grant", action: grant)
